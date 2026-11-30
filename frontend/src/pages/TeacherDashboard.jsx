@@ -1,6 +1,13 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { useCountUp } from "../hooks/useAnimations";
+import Skeleton from "../components/Skeleton";
+
+function AnimatedStat({ value, suffix = "" }) {
+    const animated = useCountUp(value, 1100);
+    return <>{animated}{suffix}</>;
+}
 
 function TeacherDashboard() {
 
@@ -21,36 +28,43 @@ function TeacherDashboard() {
     }, []);
 
     return (
-        <div className="dashboard">
+        <div className="dashboard hero-orchestrated">
 
-            <div className="dashboard-header">
+            <div className="dashboard-header card-lift">
 
                 <div>
-                    <p className="small-title">
+                    <p className="small-title hero-pill">
                         TEACHER DASHBOARD
                     </p>
 
-                    <h1>
+                    <h1 className="hero-headline">
                         Welcome back, {name} 👋
                     </h1>
 
-                    <p>
+                    <p className="hero-subtext">
                         Manage students, courses and learning activities.
                     </p>
                 </div>
 
-                <div className="header-icon">
+                <div className="header-icon floating-element hero-card-enter">
                     👨‍🏫
                 </div>
 
             </div>
 
 
-            {data && (
-
+            {!data ? (
                 <div className="stats">
+                    <Skeleton height="110px" borderRadius="20px" />
+                    <Skeleton height="110px" borderRadius="20px" />
+                    <Skeleton height="110px" borderRadius="20px" />
+                    <Skeleton height="110px" borderRadius="20px" />
+                </div>
+            ) : (
 
-                    <div className="new-stat purple-stat">
+                <div className="stats hero-card-enter">
+
+                    <div className="new-stat purple-stat card-lift">
 
                         <span className="new-stat-icon">
                             👨‍🎓
@@ -58,13 +72,13 @@ function TeacherDashboard() {
 
                         <div>
                             <p>Students</p>
-                            <h2>{data.students}</h2>
+                            <h2><AnimatedStat value={data.students} /></h2>
                         </div>
 
                     </div>
 
 
-                    <div className="new-stat green-stat">
+                    <div className="new-stat green-stat card-lift">
 
                         <span className="new-stat-icon">
                             📚
@@ -72,13 +86,13 @@ function TeacherDashboard() {
 
                         <div>
                             <p>Courses</p>
-                            <h2>{data.courses}</h2>
+                            <h2><AnimatedStat value={data.courses} /></h2>
                         </div>
 
                     </div>
 
 
-                    <div className="new-stat orange-stat">
+                    <div className="new-stat orange-stat card-lift">
 
                         <span className="new-stat-icon">
                             🎫
@@ -86,13 +100,13 @@ function TeacherDashboard() {
 
                         <div>
                             <p>Support Tickets</p>
-                            <h2>{data.support_tickets}</h2>
+                            <h2><AnimatedStat value={data.support_tickets} /></h2>
                         </div>
 
                     </div>
 
 
-                    <div className="new-stat blue-stat">
+                    <div className="new-stat blue-stat card-lift">
 
                         <span className="new-stat-icon">
                             📝
@@ -100,7 +114,7 @@ function TeacherDashboard() {
 
                         <div>
                             <p>Quiz Results</p>
-                            <h2>{data.quiz_results}</h2>
+                            <h2><AnimatedStat value={data.quiz_results} /></h2>
                         </div>
 
                     </div>
@@ -112,7 +126,7 @@ function TeacherDashboard() {
 
             <div className="dashboard-columns">
 
-                <div className="modern-card">
+                <div className="modern-card card-lift featured-card-glow">
 
                     <div className="card-title">
 

@@ -7,9 +7,11 @@ function AITutor() {
     const [answer, setAnswer] = useState("");
     const [loading, setLoading] = useState(false);
 
-    function askQuestion() {
+    function askQuestion(query = question) {
 
-        if (question.trim() === "") {
+        const prompt = query.trim();
+
+        if (prompt === "") {
             setAnswer("Please enter a question.");
             return;
         }
@@ -18,13 +20,20 @@ function AITutor() {
         setAnswer("");
 
         axios.post("http://127.0.0.1:8000/api/ai-tutor/", {
-            question: question
+            question: prompt
         })
         .then(function (response) {
-            setAnswer(response.data.answer);
+            const fullText = response.data.answer;
+            // 9. Smooth typing stream effect
+            let i = 0;
+            const timer = setInterval(() => {
+                setAnswer(fullText.slice(0, i + 1));
+                i++;
+                if (i >= fullText.length) clearInterval(timer);
+            }, 16);
         })
         .catch(function () {
-            setAnswer("Unable to connect to AI Tutor.");
+            setAnswer("Unable to connect to AI Tutor. Please try again later.");
         })
         .finally(function () {
             setLoading(false);
@@ -32,35 +41,35 @@ function AITutor() {
     }
 
     return (
-        <div className="dashboard">
+        <div className="dashboard hero-orchestrated">
 
-            <div className="dashboard-header">
+            <div className="dashboard-header card-lift">
                 <div>
-                    <p className="small-title">STUDENT LEARNING</p>
-                    <h1>AI Tutor 🤖</h1>
-                    <p>Ask questions and get instant learning support.</p>
+                    <p className="small-title hero-pill">STUDENT LEARNING</p>
+                    <h1 className="hero-headline">AI Tutor 🤖</h1>
+                    <p className="hero-subtext">Ask questions and get instant, intelligent learning support.</p>
                 </div>
 
-                <div className="header-icon">
+                <div className="header-icon floating-element hero-card-enter">
                     🤖
                 </div>
             </div>
 
-            <div className="modern-ai-card">
+            <div className="modern-ai-card card-lift featured-card-glow hero-card-enter">
 
                 <div className="ai-top">
                     <span className="ai-round">🤖</span>
 
                     <span className="ai-label">
-                        AI POWERED
+                        AI POWERED ASSISTANT
                     </span>
                 </div>
 
                 <h2>Ask Your AI Tutor</h2>
 
                 <p>
-                    Get help with Python, React, Django, SQL and other
-                    learning topics.
+                    Get instant guidance with Python, React, Django, SQL and other
+                    computer science concepts.
                 </p>
 
                 <input
@@ -76,47 +85,57 @@ function AITutor() {
                     }}
                 />
 
-               <div className="quick-buttons">
-    <button onClick={() => setQuestion("What is Python?")}>
-        🐍 What is Python?
-    </button>
+                <div className="quick-buttons">
+                    <button className="btn-shine" onClick={() => { setQuestion("What is Python?"); askQuestion("What is Python?"); }}>
+                        🐍 What is Python?
+                    </button>
 
-    <button onClick={() => setQuestion("What is React?")}>
-        ⚛️ What is React?
-    </button>
+                    <button className="btn-shine" onClick={() => { setQuestion("What is React?"); askQuestion("What is React?"); }}>
+                        ⚛️ What is React?
+                    </button>
 
-    <button onClick={() => setQuestion("What is Django?")}>
-        🌐 What is Django?
-    </button>
+                    <button className="btn-shine" onClick={() => { setQuestion("What is Django?"); askQuestion("What is Django?"); }}>
+                        🌐 What is Django?
+                    </button>
 
-    <button onClick={() => setQuestion("What is SQL?")}>
-        🗄️ What is SQL?
-    </button>
-</div>
+                    <button className="btn-shine" onClick={() => { setQuestion("What is SQL?"); askQuestion("What is SQL?"); }}>
+                        🗄️ What is SQL?
+                    </button>
+                </div>
 
                 <button
-                    className="ai-button"
-                    onClick={askQuestion}
+                    className="ai-button btn-shine"
+                    onClick={() => askQuestion()}
                     disabled={loading}
                 >
-                    {loading ? "Thinking..." : "Ask AI Tutor →"}
+                    {loading ? "Analyzing..." : "Ask AI Tutor ➔"}
                 </button>
 
                 <button
-    className="primary-button"
-    onClick={() => {
-        setQuestion("");
-        setAnswer("");
-    }}
->
-    Clear Chat
-</button>
+                    className="primary-button btn-shine"
+                    onClick={() => {
+                        setQuestion("");
+                        setAnswer("");
+                    }}
+                >
+                    Clear Chat
+                </button>
+
+                {/* 9. Three-Dot Typing Indicator While Waiting */}
+                {loading && (
+                    <div className="typing-dots chat-message-animated" style={{ marginTop: "20px" }}>
+                        <span />
+                        <span />
+                        <span />
+                    </div>
+                )}
 
             </div>
 
-            {answer && (
+            {/* 9. Slide-in Response Display */}
+            {answer && !loading && (
 
-                <div className="modern-card">
+                <div className="modern-card card-lift chat-message-animated" style={{ marginTop: "22px" }}>
 
                     <p className="small-title">
                         AI RESPONSE
@@ -124,7 +143,7 @@ function AITutor() {
 
                     <h2>💡 Answer</h2>
 
-                    <p>{answer}</p>
+                    <p style={{ whiteSpace: "pre-wrap" }}>{answer}</p>
 
                 </div>
 

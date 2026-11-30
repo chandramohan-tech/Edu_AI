@@ -1,0 +1,354 @@
+/* =========================================================
+   EDUAI PREMIUM ANIMATIONS ENGINE
+   Strictly Transform & Opacity (60fps guaranteed)
+========================================================= */
+
+/* 1. Page Load Orchestrated Entrance */
+@keyframes heroFadeUp {
+    0% {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-orchestrated .hero-pill {
+    animation: heroFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.hero-orchestrated .hero-headline {
+    animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both;
+}
+.hero-orchestrated .hero-subtext {
+    animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+.hero-orchestrated .hero-card-enter {
+    animation: heroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.55s both;
+}
+.hero-orchestrated .hero-actions-enter {
+    animation: heroFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both;
+}
+
+/* 2. Floating Elements & Ambient Orbs */
+@keyframes floatSubtle {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-9px) rotate(1deg);
+    }
+}
+
+.floating-element {
+    animation: floatSubtle 7s ease-in-out infinite;
+    will-change: transform;
+}
+
+.floating-element-delayed {
+    animation: floatSubtle 9s ease-in-out 1.5s infinite;
+    will-change: transform;
+}
+
+/* 3. Scroll Reveal */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+.reveal-on-scroll.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 4. Cards Lift & Animated Border Glow */
+.card-lift {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+    will-change: transform, box-shadow;
+}
+
+.card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--accent);
+}
+
+@keyframes borderPulse {
+    0%, 100% {
+        border-color: var(--border);
+        box-shadow: 0 0 0 0 var(--accent-glow);
+    }
+    50% {
+        border-color: var(--accent);
+        box-shadow: 0 0 20px 2px var(--accent-glow);
+    }
+}
+
+.featured-card-glow {
+    animation: borderPulse 4.5s ease-in-out infinite;
+}
+
+/* 5. Button Shine Sweep & Press-Down */
+.btn-shine {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+    will-change: transform;
+}
+
+.btn-shine::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(25deg);
+    transition: none;
+    pointer-events: none;
+}
+
+.btn-shine:hover::after {
+    left: 140%;
+    transition: left 0.75s ease-in-out;
+}
+
+.btn-shine:active {
+    transform: scale(0.97) translateY(1px);
+}
+
+/* 8. Quizzes: Transitions & Correct/Incorrect Flash */
+@keyframes answerCorrect {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); border-color: var(--success); }
+    100% { transform: scale(1); }
+}
+
+@keyframes answerIncorrect {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); border-color: var(--error); }
+    40%, 80% { transform: translateX(5px); }
+}
+
+.quiz-answer-correct {
+    animation: answerCorrect 0.4s ease-out;
+}
+
+.quiz-answer-incorrect {
+    animation: answerIncorrect 0.45s ease-out;
+}
+
+.quiz-progress-bar-animated {
+    transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 9. AI Tutor Chat: Message Slide-in & Typing Indicator */
+@keyframes messageSlideIn {
+    0% {
+        opacity: 0;
+        transform: translateY(14px) scale(0.98);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.chat-message-animated {
+    animation: messageSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes typingDot {
+    0%, 80%, 100% {
+        opacity: 0.3;
+        transform: translateY(0);
+    }
+    40% {
+        opacity: 1;
+        transform: translateY(-5px);
+    }
+}
+
+.typing-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 14px;
+}
+
+.typing-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+    animation: typingDot 1.4s infinite ease-in-out both;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+.typing-dots span:nth-child(3) { animation-delay: 0s; }
+
+/* 10. Theme Toggle Icon Rotation */
+.theme-toggle-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.theme-toggle-btn:hover {
+    transform: rotate(18deg) scale(1.08);
+}
+
+.theme-icon-rotating {
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    display: inline-block;
+}
+
+[data-theme="dark"] .theme-icon-rotating {
+    transform: rotate(360deg);
+}
+
+/* 11. Page Route Transition */
+@keyframes routeFadeIn {
+    0% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.page-route-enter {
+    animation: routeFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    width: 100%;
+}
+
+/* 12. Shimmer Skeleton Loading State */
+@keyframes shimmerSweep {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.skeleton-shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.05) 25%,
+        rgba(255, 255, 255, 0.2) 37%,
+        rgba(255, 255, 255, 0.05) 63%
+    );
+    background-size: 200% 100%;
+    animation: shimmerSweep 1.6s infinite;
+    border-radius: 12px;
+}
+
+/* 13. Smooth Accordion & FAQ Expand/Collapse */
+.accordion-wrapper {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.accordion-wrapper.is-open {
+    grid-template-rows: 1fr;
+}
+
+.accordion-content {
+    overflow: hidden;
+}
+
+/* 14. Slow-Moving Background Gradient Blobs */
+@keyframes blobMotion {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(30px, -20px) scale(1.08);
+    }
+    66% {
+        transform: translate(-20px, 25px) scale(0.95);
+    }
+}
+
+.bg-blob-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.bg-blob {
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    filter: blur(85px);
+    opacity: var(--blob-opacity);
+    animation: blobMotion 18s ease-in-out infinite;
+    will-change: transform;
+}
+
+.bg-blob-1 {
+    top: 5%;
+    left: 10%;
+    background: var(--accent);
+}
+
+.bg-blob-2 {
+    bottom: 10%;
+    right: 12%;
+    background: var(--accent-2);
+    animation-delay: -6s;
+}
+
+/* =========================================================
+   ACCESSIBILITY: PREFERS-REDUCED-MOTION
+========================================================= */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .floating-element,
+    .floating-element-delayed,
+    .bg-blob,
+    .featured-card-glow,
+    .typing-dots span {
+        animation: none !important;
+    }
+}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
 function Navbar() {
 
@@ -100,7 +101,7 @@ function Navbar() {
                     }}
                 />
 
-                <button type="submit">
+                <button type="submit" className="btn-shine">
                     🔍
                 </button>
 
@@ -113,12 +114,15 @@ function Navbar() {
             )}
 
             <div>
+                {/* 10. Theme toggle switch */}
+                <ThemeToggle />
+
                 <button type="button" className="navbar-bell" aria-label="Notifications">
                     🔔
                 </button>
-                👤 {name}
+                <span>👤 {name || "Student"}</span>
 
-                <button onClick={logout}>
+                <button onClick={logout} className="btn-shine">
                     Logout
                 </button>
             </div>

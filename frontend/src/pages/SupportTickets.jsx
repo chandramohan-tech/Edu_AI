@@ -1,17 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import axios from "axios";
+import Skeleton from "../components/Skeleton";
 
 function SupportTickets() {
 
     const [problem, setProblem] = useState("");
     const [tickets, setTickets] = useState([]);
+    const [loading, setLoading] = useState(true);
     const [showSuccess, setShowSuccess] = useState(false);
     const [validationMessage, setValidationMessage] = useState("");
     const [successMessage, setSuccessMessage] = useState("");
 
     const studentId = localStorage.getItem("student_id");
 
-    function loadTickets() {
+    const loadTickets = useCallback(function () {
 
         axios.get("http://127.0.0.1:8000/api/support-tickets/")
             .then(function (response) {
@@ -26,12 +28,15 @@ function SupportTickets() {
             })
             .catch(function (error) {
                 console.log(error);
+            })
+            .finally(function () {
+                setLoading(false);
             });
-    }
+    }, [studentId]);
 
     useEffect(function () {
         loadTickets();
-    }, []);
+    }, [loadTickets]);
 
     function createTicket() {
 
@@ -69,40 +74,40 @@ function SupportTickets() {
     }
 
     return (
-        <div className="dashboard">
+        <div className="dashboard hero-orchestrated">
 
             {showSuccess && (
-                <div className="login-success-notification" role="status">
-                    Ticket Created Successfully!
+                <div className="login-success-notification chat-message-animated" role="status">
+                    ✓ Ticket Created Successfully!
                 </div>
             )}
 
-            <div className="dashboard-header">
+            <div className="dashboard-header card-lift">
 
                 <div>
 
-                    <p className="small-title">
+                    <p className="small-title hero-pill">
                         STUDENT SUPPORT
                     </p>
 
-                    <h1>
+                    <h1 className="hero-headline">
                         Support Tickets 🎫
                     </h1>
 
-                    <p>
-                        Get help from your teacher when you need it.
+                    <p className="hero-subtext">
+                        Get help from your teacher whenever you encounter challenges.
                     </p>
 
                 </div>
 
-                <div className="header-icon">
+                <div className="header-icon floating-element hero-card-enter">
                     🤖
                 </div>
 
             </div>
 
 
-            <div className="modern-card">
+            <div className="modern-card card-lift featured-card-glow hero-card-enter">
 
                 <p className="small-title">
                     CREATE TICKET
@@ -121,20 +126,20 @@ function SupportTickets() {
                 />
 
                 <button
-                    className="primary-button"
+                    className="primary-button btn-shine"
                     onClick={createTicket}
                 >
                     Create Ticket →
                 </button>
 
                 {validationMessage && (
-                    <p className="validation-message">
+                    <p className="validation-message chat-message-animated">
                         {validationMessage}
                     </p>
                 )}
 
                 {successMessage && (
-                    <p className="success-message">
+                    <p className="success-message chat-message-animated">
                         {successMessage}
                     </p>
                 )}
@@ -142,7 +147,7 @@ function SupportTickets() {
             </div>
 
 
-            <div className="modern-card">
+            <div className="modern-card card-lift" style={{ marginTop: "24px" }}>
 
                 <div className="card-title">
 
@@ -165,7 +170,12 @@ function SupportTickets() {
                 </div>
 
 
-                {tickets.length === 0 ? (
+                {loading ? (
+                    <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginTop: "16px" }}>
+                        <Skeleton height="80px" borderRadius="16px" />
+                        <Skeleton height="80px" borderRadius="16px" />
+                    </div>
+                ) : tickets.length === 0 ? (
 
                     <p>
                         No support tickets yet.
@@ -177,7 +187,7 @@ function SupportTickets() {
 
                         return (
                             <div
-                                className="settings"
+                                className="settings card-lift chat-message-animated"
                                 key={ticket.id}
                             >
 
@@ -192,7 +202,12 @@ function SupportTickets() {
 
                                 <p>
                                     <strong>Status:</strong>{" "}
-                                    {ticket.status}
+                                    <span style={{
+                                        color: ticket.status === "Open" ? "var(--accent)" : "var(--success)",
+                                        fontWeight: "700"
+                                    }}>
+                                        {ticket.status}
+                                    </span>
                                 </p>
 
                                 <p>

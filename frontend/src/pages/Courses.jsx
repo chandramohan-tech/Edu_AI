@@ -1,10 +1,18 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
+import { useCountUp } from "../hooks/useAnimations";
+import Skeleton from "../components/Skeleton";
+
+function AnimatedStat({ value }) {
+    const animated = useCountUp(value, 1100);
+    return <>{animated}</>;
+}
 
 function Courses() {
 
     const [courses, setCourses] = useState([]);
+    const [loading, setLoading] = useState(true);
     const navigate = useNavigate();
 
     function loadCourses() {
@@ -15,6 +23,9 @@ function Courses() {
             })
             .catch(function (error) {
                 console.log(error);
+            })
+            .finally(function () {
+                setLoading(false);
             });
     }
 
@@ -32,34 +43,34 @@ function Courses() {
     }
 
     return (
-        <div className="dashboard">
+        <div className="dashboard hero-orchestrated">
 
-            <div className="dashboard-header">
+            <div className="dashboard-header card-lift">
 
                 <div>
-                    <p className="small-title">
+                    <p className="small-title hero-pill">
                         STUDENT LEARNING
                     </p>
 
-                    <h1>
+                    <h1 className="hero-headline">
                         My Courses 📚
                     </h1>
 
-                    <p>
+                    <p className="hero-subtext">
                         Continue your learning journey with EduAI.
                     </p>
                 </div>
 
-                <div className="header-icon">
+                <div className="header-icon floating-element hero-card-enter">
                     🤖
                 </div>
 
             </div>
 
 
-            <div className="stats">
+            <div className="stats hero-card-enter">
 
-                <div className="new-stat purple-stat">
+                <div className="new-stat purple-stat card-lift">
 
                     <span className="new-stat-icon">
                         📚
@@ -67,7 +78,7 @@ function Courses() {
 
                     <div>
                         <p>Total Courses</p>
-                        <h2>{courses.length}</h2>
+                        <h2><AnimatedStat value={courses.length} /></h2>
                     </div>
 
                 </div>
@@ -75,82 +86,91 @@ function Courses() {
             </div>
 
 
-            <div className="courses-grid">
+            {loading ? (
+                <div className="courses-grid">
+                    <Skeleton height="240px" borderRadius="20px" />
+                    <Skeleton height="240px" borderRadius="20px" />
+                    <Skeleton height="240px" borderRadius="20px" />
+                </div>
+            ) : (
+                <div className="courses-grid">
 
-                {courses.map(function (course) {
+                    {courses.map(function (course) {
 
-                    return (
+                        return (
 
-                        <div
-                            className="modern-card course-card"
-                            key={course.id}
-                        >
+                            <div
+                                className="modern-card course-card card-lift"
+                                key={course.id}
+                            >
 
-                            <div className="card-title">
+                                <div className="card-title">
 
-                                <div>
-                                    <p className="small-title">
-                                        COURSE
-                                    </p>
+                                    <div>
+                                        <p className="small-title">
+                                            COURSE
+                                        </p>
 
-                                    <h2>
-                                        {course.name}
-                                    </h2>
+                                        <h2>
+                                            {course.name}
+                                        </h2>
+                                    </div>
+
+                                    <span className="round-icon">
+                                        📖
+                                    </span>
+
                                 </div>
 
-                                <span className="round-icon">
-                                    📖
-                                </span>
+                                <p>
+                                    {course.description}
+                                </p>
+
+
+                                <div className="progress-info">
+
+                                    <span>
+                                        Progress
+                                    </span>
+
+                                    <strong>
+                                        {course.progress}%
+                                    </strong>
+
+                                </div>
+
+
+                                <div className="modern-progress">
+
+                                    <div
+                                        className="quiz-progress-bar-animated"
+                                        style={{
+                                            width: `${course.progress}%`
+                                        }}
+                                    ></div>
+
+                                </div>
+
+
+                                <button
+                                    className="primary-button btn-shine"
+                                    onClick={() =>
+                                        startLearning(course)
+                                    }
+                                >
+                                    {course.progress === 100
+                                        ? "✓ Completed"
+                                        : "Continue Learning →"}
+                                </button>
 
                             </div>
 
-                            <p>
-                                {course.description}
-                            </p>
+                        );
 
+                    })}
 
-                            <div className="progress-info">
-
-                                <span>
-                                    Progress
-                                </span>
-
-                                <strong>
-                                    {course.progress}%
-                                </strong>
-
-                            </div>
-
-
-                            <div className="modern-progress">
-
-                                <div
-                                    style={{
-                                        width: `${course.progress}%`
-                                    }}
-                                ></div>
-
-                            </div>
-
-
-                            <button
-                                className="primary-button"
-                                onClick={() =>
-                                    startLearning(course)
-                                }
-                            >
-                                {course.progress === 100
-                                    ? "✓ Completed"
-                                    : "Continue Learning →"}
-                            </button>
-
-                        </div>
-
-                    );
-
-                })}
-
-            </div>
+                </div>
+            )}
 
         </div>
     );

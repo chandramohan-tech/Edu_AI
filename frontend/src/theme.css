@@ -1,0 +1,251 @@
+/* =========================================================
+   EDUAI THEME TOKENS
+   Light Theme (Warm Peach) & Dark Theme (Deep Navy/Purple)
+   Switch via <html data-theme="dark">
+========================================================= */
+
+:root {
+    /* Backgrounds & Canvas */
+    --bg: #FAF4EF;
+    --bg-mesh: radial-gradient(circle at 12% 15%, rgba(255, 175, 120, 0.28) 0%, transparent 45%),
+               radial-gradient(circle at 88% 10%, rgba(255, 115, 45, 0.22) 0%, transparent 42%),
+               radial-gradient(circle at 50% 85%, rgba(255, 150, 80, 0.16) 0%, transparent 50%),
+               #FAF4EF;
+    --surface: rgba(255, 255, 255, 0.85);
+    --surface-card: rgba(255, 255, 255, 0.92);
+    --surface-elevated: #FFFFFF;
+
+    /* Typography */
+    --text: #1C1917;
+    --text-muted: #78716C;
+
+    /* Borders & Shadows */
+    --border: rgba(254, 215, 170, 0.6);
+    --border-light: rgba(255, 255, 255, 0.85);
+    --shadow: 0 10px 30px -5px rgba(180, 83, 9, 0.06), 0 2px 10px rgba(0, 0, 0, 0.02);
+    --shadow-hover: 0 16px 36px -4px rgba(255, 102, 34, 0.18);
+
+    /* Accents & Signatures */
+    --accent: #FF5500;
+    --accent-gradient: linear-gradient(135deg, #FF7738 0%, #FF4D00 100%);
+    --accent-2: #F59E0B;
+    --accent-glow: rgba(255, 85, 0, 0.35);
+    --accent-tint: #FFF1E8;
+
+    /* Semantics */
+    --success: #10B981;
+    --success-bg: #ECFDF5;
+    --error: #EF4444;
+    --error-bg: #FEF2F2;
+
+    /* Blob & Backdrop Opacity */
+    --blob-opacity: 0.35;
+    --glass-blur: blur(16px);
+}
+
+[data-theme="dark"] {
+    /* Backgrounds & Canvas */
+    --bg: #0F111A;
+    --bg-mesh: radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.22) 0%, transparent 45%),
+               radial-gradient(circle at 85% 10%, rgba(255, 85, 0, 0.18) 0%, transparent 40%),
+               radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.18) 0%, transparent 50%),
+               #0F111A;
+    --surface: rgba(23, 27, 44, 0.78);
+    --surface-card: rgba(28, 33, 53, 0.85);
+    --surface-elevated: #1F2438;
+
+    /* Typography */
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+
+    /* Borders & Shadows */
+    --border: rgba(148, 163, 184, 0.15);
+    --border-light: rgba(255, 255, 255, 0.08);
+    --shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.45);
+    --shadow-hover: 0 16px 40px -4px rgba(255, 85, 0, 0.25);
+
+    /* Accents & Signatures */
+    --accent: #FF6622;
+    --accent-gradient: linear-gradient(135deg, #FF7738 0%, #FF4D00 100%);
+    --accent-2: #8B5CF6;
+    --accent-glow: rgba(255, 102, 34, 0.45);
+    --accent-tint: rgba(255, 102, 34, 0.14);
+
+    /* Semantics */
+    --success: #34D399;
+    --success-bg: rgba(52, 211, 153, 0.12);
+    --error: #F87171;
+    --error-bg: rgba(248, 113, 113, 0.12);
+
+    /* Blob & Backdrop Opacity */
+    --blob-opacity: 0.22;
+    --glass-blur: blur(20px);
+}
+
+/* Shared dark-mode surface overrides */
+[data-theme="dark"] body {
+    color-scheme: dark;
+}
+
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .footer {
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .page h1,
+[data-theme="dark"] .card-title h2,
+[data-theme="dark"] .modern-card h2,
+[data-theme="dark"] .modern-card h3,
+[data-theme="dark"] .new-stat h2,
+[data-theme="dark"] .course-progress-center strong,
+[data-theme="dark"] .modern-ai-card h2,
+[data-theme="dark"] .navbar h3,
+[data-theme="dark"] .navbar > div,
+[data-theme="dark"] .settings h2,
+[data-theme="dark"] .settings h3,
+[data-theme="dark"] .ticket h2,
+[data-theme="dark"] .ticket h3,
+[data-theme="dark"] .course h2,
+[data-theme="dark"] .resource h2 {
+    color: var(--text);
+}
+
+[data-theme="dark"] .page > div > p,
+[data-theme="dark"] .modern-card p,
+[data-theme="dark"] .modern-ai-card p,
+[data-theme="dark"] .new-stat p,
+[data-theme="dark"] .course-card > p,
+[data-theme="dark"] .course-progress-center span,
+[data-theme="dark"] .course-progress-list div,
+[data-theme="dark"] .progress-info,
+[data-theme="dark"] .footer,
+[data-theme="dark"] .settings p,
+[data-theme="dark"] .ticket p,
+[data-theme="dark"] .resource p {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .navbar form input,
+[data-theme="dark"] .navbar > div .navbar-bell,
+[data-theme="dark"] .ai-tutor-input,
+[data-theme="dark"] .support-ticket-textarea,
+[data-theme="dark"] .settings-input,
+[data-theme="dark"] .ticket-textarea,
+[data-theme="dark"] .quiz-opt-btn,
+[data-theme="dark"] .quiz-filter-btn,
+[data-theme="dark"] .quick-buttons button,
+[data-theme="dark"] .round-icon {
+    background: var(--surface-elevated);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .navbar form input:focus,
+[data-theme="dark"] .ai-tutor-input:focus,
+[data-theme="dark"] .support-ticket-textarea:focus,
+[data-theme="dark"] .settings-input:focus,
+[data-theme="dark"] .ticket-textarea:focus {
+    background: var(--surface-elevated);
+    border-color: var(--accent);
+}
+
+[data-theme="dark"] .modern-card,
+[data-theme="dark"] .dashboard-section,
+[data-theme="dark"] .settings,
+[data-theme="dark"] .ticket,
+[data-theme="dark"] .course,
+[data-theme="dark"] .resource,
+[data-theme="dark"] .question,
+[data-theme="dark"] .answer,
+[data-theme="dark"] .new-stat,
+[data-theme="dark"] .course-progress-card,
+[data-theme="dark"] .quiz-header-card,
+[data-theme="dark"] .quiz-stat-card,
+[data-theme="dark"] .quiz-main-card,
+[data-theme="dark"] .quiz-complete-card,
+[data-theme="dark"] .quiz-history-card,
+[data-theme="dark"] .quiz-result-card,
+[data-theme="dark"] .quiz-empty-card,
+[data-theme="dark"] .quiz-review-card,
+[data-theme="dark"] .quiz-q-box {
+    background: var(--surface-card);
+    border-color: var(--border);
+    box-shadow: var(--shadow);
+}
+
+[data-theme="dark"] .modern-ai-card,
+[data-theme="dark"] .orange-stat,
+[data-theme="dark"] .purple-stat,
+[data-theme="dark"] .green-stat,
+[data-theme="dark"] .round-icon,
+[data-theme="dark"] .ai-round,
+[data-theme="dark"] .ai-label,
+[data-theme="dark"] .quiz-header-pill,
+[data-theme="dark"] .quiz-progress-pill,
+[data-theme="dark"] .quiz-q-category,
+[data-theme="dark"] .quiz-score-panel,
+[data-theme="dark"] .quiz-review-result {
+    background: var(--accent-tint);
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .modern-ai-card,
+[data-theme="dark"] .orange-stat,
+[data-theme="dark"] .purple-stat,
+[data-theme="dark"] .green-stat {
+    color: var(--text);
+}
+
+[data-theme="dark"] .small-title,
+[data-theme="dark"] .progress-info strong,
+[data-theme="dark"] .course-progress-list strong,
+[data-theme="dark"] .ai-label,
+[data-theme="dark"] .quiz-header-pill,
+[data-theme="dark"] .quiz-header-title,
+[data-theme="dark"] .quiz-stat-value,
+[data-theme="dark"] .quiz-card-intro h2,
+[data-theme="dark"] .quiz-q-title,
+[data-theme="dark"] .quiz-result-title,
+[data-theme="dark"] .quiz-result-score,
+[data-theme="dark"] .quiz-review-title,
+[data-theme="dark"] .quiz-q-category,
+[data-theme="dark"] .quiz-progress-pill {
+    color: var(--text);
+}
+
+[data-theme="dark"] .quiz-header-subtitle,
+[data-theme="dark"] .quiz-stat-label,
+[data-theme="dark"] .quiz-card-intro p,
+[data-theme="dark"] .quiz-q-category,
+[data-theme="dark"] .quiz-result-label,
+[data-theme="dark"] .quiz-empty-text,
+[data-theme="dark"] .quiz-review-meta {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .quiz-progress-track,
+[data-theme="dark"] .modern-progress,
+[data-theme="dark"] .quiz-progress-track-small,
+[data-theme="dark"] .quiz-option-letter,
+[data-theme="dark"] .quiz-explanation {
+    background: rgba(148, 163, 184, 0.12);
+}
+
+[data-theme="dark"] .course-progress-list,
+[data-theme="dark"] .quiz-card-head,
+[data-theme="dark"] .quiz-history-row,
+[data-theme="dark"] .quiz-review-item {
+    border-color: var(--border);
+}
+
+[data-theme="dark"] .quiz-opt-btn:hover,
+[data-theme="dark"] .quick-buttons button:hover {
+    background: var(--accent-tint);
+    border-color: var(--accent);
+}
+
+[data-theme="dark"] .quiz-opt-btn.is-active {
+    background: var(--accent-tint);
+    border-color: var(--accent);
+}

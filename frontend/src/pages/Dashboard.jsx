@@ -7,8 +7,13 @@ import {
     PieChart,
     ResponsiveContainer,
     Tooltip,
-    
 } from "recharts";
+import { useCountUp } from "../hooks/useAnimations";
+
+function AnimatedStat({ value, suffix = "" }) {
+    const animated = useCountUp(value, 1100);
+    return <>{animated}{suffix}</>;
+}
 
 function Dashboard() {
 
@@ -93,38 +98,38 @@ function Dashboard() {
         )
         : 0;
 
-    const chartColors = ["#4f46e5", "#0f766e", "#f97316", "#c13eea", "#0284c7",];
+    const chartColors = ["#FF6B2C", "#F59E0B", "#10B981", "#1C1917", "#FB923C"];
 
 
     return (
-        <div className="dashboard">
+        <div className="dashboard hero-orchestrated">
 
-            <div className="dashboard-header">
+            <div className="dashboard-header card-lift">
 
                 <div>
-                    <p className="small-title">
+                    <p className="small-title hero-pill">
                         STUDENT DASHBOARD
                     </p>
 
-                    <h1>
+                    <h1 className="hero-headline">
                         Welcome back, {name} 👋
                     </h1>
 
-                    <p>
+                    <p className="hero-subtext">
                         Continue your learning journey with EduAI.
                     </p>
                 </div>
 
-                <div className="header-icon">
+                <div className="header-icon floating-element hero-card-enter">
                     🎓
                 </div>
 
             </div>
 
 
-            <div className="stats">
+            <div className="stats hero-card-enter">
 
-                <div className="new-stat purple-stat">
+                <div className="new-stat purple-stat card-lift">
 
                     <span className="new-stat-icon">
                         📚
@@ -132,13 +137,13 @@ function Dashboard() {
 
                     <div>
                         <p>My Courses</p>
-                        <h2>{totalCourses}</h2>
+                        <h2><AnimatedStat value={totalCourses} /></h2>
                     </div>
 
                 </div>
 
 
-                <div className="new-stat green-stat">
+                <div className="new-stat green-stat card-lift">
 
                     <span className="new-stat-icon">
                         📝
@@ -146,13 +151,13 @@ function Dashboard() {
 
                     <div>
                         <p>Quiz Attempts</p>
-                        <h2>{totalQuizzes}</h2>
+                        <h2><AnimatedStat value={totalQuizzes} /></h2>
                     </div>
 
                 </div>
 
 
-                <div className="new-stat orange-stat">
+                <div className="new-stat orange-stat card-lift">
 
                     <span className="new-stat-icon">
                         📈
@@ -160,13 +165,13 @@ function Dashboard() {
 
                     <div>
                         <p>Average Score</p>
-                        <h2>{averageScore}%</h2>
+                        <h2><AnimatedStat value={averageScore} suffix="%" /></h2>
                     </div>
 
                 </div>
 
 
-                <div className="new-stat blue-stat">
+                <div className="new-stat blue-stat card-lift">
 
                     <span className="new-stat-icon">
                         🎫
@@ -174,7 +179,7 @@ function Dashboard() {
 
                     <div>
                         <p>Open Tickets</p>
-                        <h2>{openTickets}</h2>
+                        <h2><AnimatedStat value={openTickets} /></h2>
                     </div>
 
                 </div>
@@ -184,7 +189,7 @@ function Dashboard() {
 
             <div className="dashboard-columns">
 
-                <div className="modern-card">
+                <div className="modern-card card-lift featured-card-glow">
 
                     <div className="card-title">
 
@@ -316,6 +321,9 @@ function Dashboard() {
                                             paddingAngle={4}
                                             cornerRadius={6}
                                             stroke="#ffffff"
+                                            isAnimationActive={true}
+                                            animationDuration={1300}
+                                            animationEasing="ease-out"
                                             strokeWidth={3}
                                             
                                         >

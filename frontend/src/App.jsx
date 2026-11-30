@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
@@ -24,82 +24,47 @@ import TeacherLogin from "./pages/TeacherLogin";
 import CourseLearning from "./pages/CourseLearning";
 import TeacherRegister from "./pages/TeacherRegister";
 
-
 function ProtectedRoute({ children }) {
-
     const studentId = localStorage.getItem("student_id");
-
     if (!studentId) {
         return <Navigate to="/login" />;
     }
-
     return children;
 }
 
-
 function TeacherProtectedRoute({ children }) {
-
     const teacherId = localStorage.getItem("teacher_id");
-
     if (!teacherId) {
         return <Navigate to="/teacher-login" />;
     }
-
     return children;
 }
 
-
 function StudentLayout({ children }) {
-
     return (
         <div className="app">
-
             <Sidebar />
-
             <div className="main">
-
                 <Navbar />
-
                 <div className="page">
                     {children}
                 </div>
-
                 <Footer />
-
             </div>
-
         </div>
     );
 }
 
-
-function App() {
+function AnimatedRoutes() {
+    const location = useLocation();
 
     return (
-        <BrowserRouter>
-
-            <Routes>
-
-                <Route
-                    path="/login"
-                    element={<Login />}
-                />
-
-                <Route
-                    path="/register"
-                    element={<Register />}
-                />
-
-                <Route
-                    path="/teacher-login"
-                    element={<TeacherLogin />}
-                />
-
-                <Route
-                    path="/teacher-register"
-                    element={<TeacherRegister />}
-                />
-
+        <div key={location.pathname} className="page-route-enter">
+            <Routes location={location}>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/teacher-login" element={<TeacherLogin />} />
+                <Route path="/teacher-register" element={<TeacherRegister />} />
 
                 <Route
                     path="/"
@@ -129,6 +94,17 @@ function App() {
                         <ProtectedRoute>
                             <StudentLayout>
                                 <Courses />
+                            </StudentLayout>
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/course-learning"
+                    element={
+                        <ProtectedRoute>
+                            <StudentLayout>
+                                <CourseLearning />
                             </StudentLayout>
                         </ProtectedRoute>
                     }
@@ -177,7 +153,6 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
-
 
                 <Route
                     path="/teacher-dashboard"
@@ -238,20 +213,21 @@ function App() {
                     path="*"
                     element={<Navigate to="/login" />}
                 />
-
-                <Route
-                    path="/course-learning"
-                    element={
-                 <ProtectedRoute>
-                 <StudentLayout>
-                 <CourseLearning />
-                 </StudentLayout>
-                 </ProtectedRoute>
-                 }
-                 />
-
             </Routes>
+        </div>
+    );
+}
 
+function App() {
+    return (
+        <BrowserRouter>
+            {/* 14. Slow-moving ambient background blobs */}
+            <div className="bg-blob-container" aria-hidden="true">
+                <div className="bg-blob bg-blob-1" />
+                <div className="bg-blob bg-blob-2" />
+            </div>
+
+            <AnimatedRoutes />
         </BrowserRouter>
     );
 }
