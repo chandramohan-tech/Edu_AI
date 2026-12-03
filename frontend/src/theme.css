@@ -1,36 +1,35 @@
 /* =========================================================
    EDUAI THEME TOKENS
-   Light Theme (Warm Peach) & Dark Theme (Deep Navy/Purple)
-   Switch via <html data-theme="dark">
+   Yellow, black, and white palette
 ========================================================= */
 
 :root {
     /* Backgrounds & Canvas */
-    --bg: #FAF4EF;
-    --bg-mesh: radial-gradient(circle at 12% 15%, rgba(255, 175, 120, 0.28) 0%, transparent 45%),
-               radial-gradient(circle at 88% 10%, rgba(255, 115, 45, 0.22) 0%, transparent 42%),
-               radial-gradient(circle at 50% 85%, rgba(255, 150, 80, 0.16) 0%, transparent 50%),
-               #FAF4EF;
-    --surface: rgba(255, 255, 255, 0.85);
-    --surface-card: rgba(255, 255, 255, 0.92);
+    --bg: #FFFFFF;
+    --bg-mesh: radial-gradient(circle at 12% 15%, rgba(255, 214, 51, 0.18) 0%, transparent 45%),
+               radial-gradient(circle at 88% 10%, rgba(255, 214, 51, 0.12) 0%, transparent 42%),
+               radial-gradient(circle at 50% 85%, rgba(17, 17, 17, 0.04) 0%, transparent 50%),
+               #FFFFFF;
+    --surface: rgba(255, 255, 255, 0.92);
+    --surface-card: rgba(255, 255, 255, 0.96);
     --surface-elevated: #FFFFFF;
 
     /* Typography */
-    --text: #1C1917;
-    --text-muted: #78716C;
+    --text: #111111;
+    --text-muted: #666666;
 
     /* Borders & Shadows */
-    --border: rgba(254, 215, 170, 0.6);
+    --border: rgba(17, 17, 17, 0.12);
     --border-light: rgba(255, 255, 255, 0.85);
-    --shadow: 0 10px 30px -5px rgba(180, 83, 9, 0.06), 0 2px 10px rgba(0, 0, 0, 0.02);
-    --shadow-hover: 0 16px 36px -4px rgba(255, 102, 34, 0.18);
+    --shadow: 0 10px 30px -5px rgba(17, 17, 17, 0.10), 0 2px 10px rgba(0, 0, 0, 0.03);
+    --shadow-hover: 0 16px 36px -4px rgba(255, 214, 51, 0.28);
 
     /* Accents & Signatures */
-    --accent: #FF5500;
-    --accent-gradient: linear-gradient(135deg, #FF7738 0%, #FF4D00 100%);
-    --accent-2: #F59E0B;
-    --accent-glow: rgba(255, 85, 0, 0.35);
-    --accent-tint: #FFF1E8;
+    --accent: #FFD633;
+    --accent-gradient: linear-gradient(135deg, #FFE875 0%, #FFD633 100%);
+    --accent-2: #FFCC00;
+    --accent-glow: rgba(255, 214, 51, 0.40);
+    --accent-tint: #FFF8D6;
 
     /* Semantics */
     --success: #10B981;
@@ -45,31 +44,31 @@
 
 [data-theme="dark"] {
     /* Backgrounds & Canvas */
-    --bg: #0F111A;
-    --bg-mesh: radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.22) 0%, transparent 45%),
-               radial-gradient(circle at 85% 10%, rgba(255, 85, 0, 0.18) 0%, transparent 40%),
-               radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.18) 0%, transparent 50%),
-               #0F111A;
-    --surface: rgba(23, 27, 44, 0.78);
-    --surface-card: rgba(28, 33, 53, 0.85);
-    --surface-elevated: #1F2438;
+    --bg: #111111;
+    --bg-mesh: radial-gradient(circle at 15% 15%, rgba(255, 214, 51, 0.10) 0%, transparent 45%),
+               radial-gradient(circle at 85% 10%, rgba(255, 214, 51, 0.08) 0%, transparent 40%),
+               radial-gradient(circle at 50% 85%, rgba(255, 255, 255, 0.04) 0%, transparent 50%),
+               #111111;
+    --surface: rgba(17, 17, 17, 0.92);
+    --surface-card: rgba(28, 28, 28, 0.96);
+    --surface-elevated: #1A1A1A;
 
     /* Typography */
     --text: #F8FAFC;
-    --text-muted: #94A3B8;
+    --text-muted: #CCCCCC;
 
     /* Borders & Shadows */
-    --border: rgba(148, 163, 184, 0.15);
-    --border-light: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.12);
+    --border-light: rgba(255, 255, 255, 0.12);
     --shadow: 0 12px 35px -5px rgba(0, 0, 0, 0.45);
     --shadow-hover: 0 16px 40px -4px rgba(255, 85, 0, 0.25);
 
     /* Accents & Signatures */
-    --accent: #FF6622;
-    --accent-gradient: linear-gradient(135deg, #FF7738 0%, #FF4D00 100%);
-    --accent-2: #8B5CF6;
-    --accent-glow: rgba(255, 102, 34, 0.45);
-    --accent-tint: rgba(255, 102, 34, 0.14);
+    --accent: #FFD633;
+    --accent-gradient: linear-gradient(135deg, #FFE875 0%, #FFD633 100%);
+    --accent-2: #FFCC00;
+    --accent-glow: rgba(255, 214, 51, 0.45);
+    --accent-tint: rgba(255, 214, 51, 0.14);
 
     /* Semantics */
     --success: #34D399;
