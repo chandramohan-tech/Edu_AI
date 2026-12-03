@@ -7,7 +7,7 @@ function TeacherQuizzes() {
 
     useEffect(function () {
 
-        axios.get("http://127.0.0.1:8000/api/quiz-results/")
+        axios.get("https://edu-ai-7ip7.onrender.com/api/quiz-results/")
             .then(function (response) {
                 setResults(response.data);
             })

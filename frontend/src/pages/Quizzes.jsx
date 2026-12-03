@@ -47,7 +47,7 @@ function Quizzes() {
 
     const loadResults = useCallback(() => {
         axios
-            .get("http://127.0.0.1:8000/api/quiz-results/")
+            .get("https://edu-ai-7ip7.onrender.com/api/quiz-results/")
             .then(function (response) {
                 const myResults = response.data.filter(function (result) {
                     return String(result.student) === String(studentId);
@@ -157,7 +157,7 @@ function Quizzes() {
         });
 
         axios
-            .post("http://127.0.0.1:8000/api/quiz-results/", {
+            .post("https://edu-ai-7ip7.onrender.com/api/quiz-results/", {
                 student: studentId,
                 score: totalScore,
                 total: quizQuestions.length

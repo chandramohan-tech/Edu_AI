@@ -19,7 +19,7 @@ function AITutor() {
         setLoading(true);
         setAnswer("");
 
-        axios.post("http://127.0.0.1:8000/api/ai-tutor/", {
+        axios.post("https://edu-ai-7ip7.onrender.com/api/ai-tutor/", {
             question: prompt
         })
         .then(function (response) {

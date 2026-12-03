@@ -44,7 +44,7 @@ function TeacherRegister() {
             return;
         }
 
-        axios.post("http://127.0.0.1:8000/api/teachers/", {
+        axios.post("https://edu-ai-7ip7.onrender.com/api/teachers/", {
             name: name,
             email: email,
             password: password

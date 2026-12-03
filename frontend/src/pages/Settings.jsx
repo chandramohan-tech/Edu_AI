@@ -10,7 +10,7 @@ function Settings() {
         const studentId = localStorage.getItem("student_id");
 
         axios.get(
-            `http://127.0.0.1:8000/api/student-profile/${studentId}/`
+            `https://edu-ai-7ip7.onrender.com/api/student-profile/${studentId}/`
         )
         .then(function (response) {
             setStudent(response.data);

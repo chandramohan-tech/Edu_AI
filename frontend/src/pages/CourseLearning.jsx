@@ -68,7 +68,7 @@ function CourseLearning() {
         );
 
         axios.put(
-            `http://127.0.0.1:8000/api/courses/${course.id}/progress/`,
+            `https://edu-ai-7ip7.onrender.com/api/courses/${course.id}/progress/`,
             {
                 progress: newProgress
             }

@@ -11,7 +11,7 @@ function TeacherStudents() {
 
     useEffect(function () {
 
-        axios.get("http://127.0.0.1:8000/api/students/")
+        axios.get("https://edu-ai-7ip7.onrender.com/api/students/")
             .then(function (response) {
                 setStudents(response.data);
             })

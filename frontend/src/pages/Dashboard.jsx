@@ -26,7 +26,7 @@ function Dashboard() {
 
     useEffect(function () {
 
-        axios.get("http://127.0.0.1:8000/api/courses/")
+        axios.get("https://edu-ai-7ip7.onrender.com/api/courses/")
             .then(function (response) {
                 setCourses(response.data);
             })
@@ -34,7 +34,7 @@ function Dashboard() {
                 console.log(error);
             });
 
-        axios.get("http://127.0.0.1:8000/api/quiz-results/")
+        axios.get("https://edu-ai-7ip7.onrender.com/api/quiz-results/")
             .then(function (response) {
 
                 const myResults = response.data.filter(function (result) {
@@ -48,7 +48,7 @@ function Dashboard() {
                 console.log(error);
             });
 
-        axios.get("http://127.0.0.1:8000/api/support-tickets/")
+        axios.get("https://edu-ai-7ip7.onrender.com/api/support-tickets/")
             .then(function (response) {
 
                 const myTickets = response.data.filter(function (ticket) {

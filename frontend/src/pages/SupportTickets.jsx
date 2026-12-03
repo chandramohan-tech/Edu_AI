@@ -15,7 +15,7 @@ function SupportTickets() {
 
     const loadTickets = useCallback(function () {
 
-        axios.get("http://127.0.0.1:8000/api/support-tickets/")
+        axios.get("https://edu-ai-7ip7.onrender.com/api/support-tickets/")
             .then(function (response) {
 
                 const myTickets = response.data.filter(
@@ -50,7 +50,7 @@ function SupportTickets() {
         setSuccessMessage("");
 
         axios.post(
-            "http://127.0.0.1:8000/api/support-tickets/",
+            "https://edu-ai-7ip7.onrender.com/api/support-tickets/",
             {
                 student: studentId,
                 problem: problem

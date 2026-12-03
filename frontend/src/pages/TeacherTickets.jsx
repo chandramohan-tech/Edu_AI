@@ -10,7 +10,7 @@ function TeacherTickets() {
 
     function loadTickets() {
 
-        axios.get("http://127.0.0.1:8000/api/support-tickets/")
+        axios.get("https://edu-ai-7ip7.onrender.com/api/support-tickets/")
             .then(function (response) {
                 setTickets(response.data);
             })
@@ -45,7 +45,7 @@ function TeacherTickets() {
         }));
 
         axios.put(
-            `http://127.0.0.1:8000/api/support-tickets/${ticketId}/respond/`,
+            `https://edu-ai-7ip7.onrender.com/api/support-tickets/${ticketId}/respond/`,
             {
                 response: responseText
             }

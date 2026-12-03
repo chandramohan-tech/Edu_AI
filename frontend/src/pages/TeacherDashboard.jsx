@@ -17,7 +17,7 @@ function TeacherDashboard() {
 
     useEffect(function () {
 
-        axios.get("http://127.0.0.1:8000/api/teacher-dashboard/")
+        axios.get("https://edu-ai-7ip7.onrender.com/api/teacher-dashboard/")
             .then(function (response) {
                 setData(response.data);
             })

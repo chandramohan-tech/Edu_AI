@@ -42,7 +42,7 @@ function Register() {
             return;
         }
 
-        axios.post("http://127.0.0.1:8000/api/students/", {
+        axios.post("https://edu-ai-7ip7.onrender.com/api/students/", {
             name: name,
             email: email,
             password: password

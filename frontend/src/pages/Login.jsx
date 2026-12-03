@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import API_URL from "../api";
 
 function Login() {
 
@@ -37,7 +38,7 @@ function Login() {
             return;
         }
 
-        axios.post("http://127.0.0.1:8000/api/login/", {
+        axios.post(`${API_URL}/api/login/`, {
             email: email,
             password: password
         })

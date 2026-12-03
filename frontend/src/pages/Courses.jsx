@@ -17,7 +17,7 @@ function Courses() {
 
     function loadCourses() {
 
-        axios.get("http://127.0.0.1:8000/api/courses/")
+        axios.get("https://edu-ai-7ip7.onrender.com/api/courses/")
             .then(function (response) {
                 setCourses(response.data);
             })
